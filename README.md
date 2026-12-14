@@ -57,6 +57,45 @@ BeaconWeb wraps [WhatsApp Web](https://web.whatsapp.com) in a fast, low-memory n
 
 ---
 
+Clone the repository
+Open your terminal and download the project to your computer:
+
+Bash
+git clone https://github.com/LQUID8/BeaconWeb.git
+cd BeaconWeb
+(If the repository is private, ensure you have configured GitHub SSH keys or a Personal Access Token, or download the source code directly via the green Code → Download ZIP button on the GitHub page.)
+
+2. Check the project files and install dependencies
+List the files in the folder (ls on macOS/Linux or dir on Windows) and run the setup command that matches the files inside:
+
+If there is a README.md file: Open it to check for custom environment variables (.env files), database setups, or specific build flags.
+
+Node.js / JavaScript / TypeScript (contains package.json):
+
+Bash
+npm install
+npm run dev   # or: npm start
+Python (contains requirements.txt or pyproject.toml):
+
+Bash
+python -m venv venv
+source venv/bin/activate   # On Windows: venv\Scripts\activate
+pip install -r requirements.txt
+Docker (contains Dockerfile or docker-compose.yml):
+
+Bash
+docker compose up --build
+Elixir / Phoenix (contains mix.exs):
+
+Bash
+mix deps.get
+mix phx.server
+.NET / C# (contains .csproj or .sln):
+
+Bash
+dotnet restore
+dotnet run
+
 ## Installing on Linux
 
 Download the latest release from the [GitHub Releases](https://github.com/LQUID8/BeaconWeb/releases) page (or use the packages in `dist/`):
