@@ -1,0 +1,23 @@
+services:
+  beaconweb:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile.web
+    image: beaconweb-web:latest
+    container_name: beaconweb
+    restart: unless-stopped
+    shm_size: "1gb"
+    ports:
+      - "6080:6080"
+    volumes:
+      - beaconweb_data:/root/.local/share/io.github.lquid8.beaconweb
+      - beaconweb_downloads:/root/Downloads
+    environment:
+      - WEBKIT_DISABLE_DMABUF_RENDERER=1
+    labels:
+      - "com.lquid8.app=BeaconWeb"
+      - "com.lquid8.publisher=LQUID8"
+
+volumes:
+  beaconweb_data:
+  beaconweb_downloads:

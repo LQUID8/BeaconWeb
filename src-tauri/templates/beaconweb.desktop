@@ -1,0 +1,10 @@
+[Desktop Entry]
+Categories=Network;InstantMessaging;Chat;
+Comment={{comment}}
+Exec={{exec}} %U
+Icon={{icon}}
+Name={{name}}
+StartupNotify=true
+StartupWMClass=beaconweb
+Terminal=false
+Type=Application

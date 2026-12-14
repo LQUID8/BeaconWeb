@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>About BeaconWeb</title>
+    <link rel="stylesheet" href="about.css" />
+  </head>
+  <body>
+    <main class="card">
+      <div class="logo-wrap">
+        <img src="lquid8-logo.png" alt="LQUID8 Logo" class="logo" />
+      </div>
+
+      <h1 class="app-name">BeaconWeb</h1>
+      <p class="version" id="app-version">Version 0.1.0</p>
+
+      <p class="author">
+        Developed by
+        <a href="https://github.com/LQUID8" class="author-link" data-external>LQUID8</a>
+      </p>
+
+      <button type="button" id="github-btn" class="github-btn">
+        Open GitHub Repository
+      </button>
+
+      <div class="divider"></div>
+
+      <p class="disclaimer">
+        BeaconWeb is an independent, unofficial open-source desktop wrapper for
+        WhatsApp Web. It is not affiliated with, endorsed by, or sponsored by
+        WhatsApp or Meta Platforms, Inc.
+      </p>
+
+      <p class="copyright">MIT License &copy; 2026 LQUID8</p>
+    </main>
+
+    <script>
+      const GITHUB_URL = "https://github.com/LQUID8";
+
+      function invoke(cmd, args = {}) {
+        if (window.__TAURI_INTERNALS__ && window.__TAURI_INTERNALS__.invoke) {
+          return window.__TAURI_INTERNALS__.invoke(cmd, args);
+        }
+        if (window.__TAURI__ && window.__TAURI__.core && window.__TAURI__.core.invoke) {
+          return window.__TAURI__.core.invoke(cmd, args);
+        }
+        return Promise.reject(new Error("Tauri IPC unavailable"));
+      }
+
+      invoke("get_app_version")
+        .then((ver) => {
+          const el = document.getElementById("app-version");
+          if (el && ver) el.textContent = `Version ${ver}`;
+        })
+        .catch(() => {});
+
+      function openGitHub(e) {
+        if (e) e.preventDefault();
+        invoke("open_external_url", { url: GITHUB_URL }).catch(() => {});
+      }
+
+      document.getElementById("github-btn").addEventListener("click", openGitHub);
+      document.querySelectorAll("a[data-external]").forEach((a) => {
+        a.addEventListener("click", openGitHub);
+      });
+    </script>
+  </body>
+</html>

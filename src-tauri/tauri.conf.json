@@ -1,0 +1,50 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "BeaconWeb",
+  "mainBinaryName": "beaconweb",
+  "version": "0.1.0",
+  "identifier": "io.github.lquid8.beaconweb",
+  "build": {
+    "frontendDist": "../ui"
+  },
+  "app": {
+    "withGlobalTauri": true,
+    "windows": [],
+    "security": {
+      "csp": null
+    }
+  },
+  "bundle": {
+    "active": true,
+    "targets": ["deb", "appimage"],
+    "publisher": "LQUID8",
+    "copyright": "Copyright © 2026 LQUID8",
+    "category": "SocialNetworking",
+    "shortDescription": "Lightweight Linux desktop wrapper for WhatsApp Web by LQUID8",
+    "longDescription": "BeaconWeb is an independent, unofficial open-source Linux desktop wrapper for WhatsApp Web built with Tauri v2 and Rust by LQUID8.",
+    "icon": [
+      "icons/32x32.png",
+      "icons/128x128.png",
+      "icons/128x128@2x.png",
+      "icons/icon.png"
+    ],
+    "resources": {
+      "../lquid8-logo.png": "lquid8-logo.png"
+    },
+    "linux": {
+      "deb": {
+        "desktopTemplate": "templates/beaconweb.desktop",
+        "section": "net",
+        "priority": "optional",
+        "depends": [
+          "libwebkit2gtk-4.1-0",
+          "libgtk-3-0",
+          "libayatana-appindicator3-1"
+        ]
+      },
+      "appimage": {
+        "bundleMediaFramework": false
+      }
+    }
+  }
+}
